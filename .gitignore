@@ -1,0 +1,17 @@
+venv/
+.env
+.env.local
+*.pyc
+__pycache__/
+identity.json
+long_term_memory.md
+heartbeat_worker.log
+archival_errors.log
+*.log
+data/
+memory_graphs/
+
+# Docker / containers (optional in this live repo but ignored here)
+docker-compose.override.yml
+*.tar.gz
+.env*
