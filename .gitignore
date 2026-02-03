@@ -15,3 +15,13 @@ memory_graphs/
 docker-compose.override.yml
 *.tar.gz
 .env*
+# secrets and local runtime
+.env
+.env.*
+identity.json
+*.log
+*_errors.log
+__pycache__/
+*.pyc
+.venv/
+venv/
