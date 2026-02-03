@@ -1,0 +1,26 @@
+{
+  "name": "openclaw-memory-bridge-skills",
+  "version": "1.0.0",
+  "description": "OpenClaw skills for Memory Bridge integration",
+  "main": "openclaw-skills.ts",
+  "types": "openclaw-skills.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@openclaw/core": "^2.0.0",
+    "axios": "^1.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "keywords": [
+    "openclaw",
+    "agent",
+    "memory",
+    "compression"
+  ],
+  "license": "MIT"
+}
