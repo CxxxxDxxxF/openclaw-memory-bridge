@@ -1,0 +1,1 @@
+Onboard snapshot verification note

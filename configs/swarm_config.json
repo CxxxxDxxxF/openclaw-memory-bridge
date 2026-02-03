@@ -1,0 +1,265 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Swarm Configuration - Multi-Agent Orchestration Setup",
+  "swarm_name": "QuantumFlow Development Team",
+  "project_context": "Building a high-performance fintech platform with real-time data processing",
+  "agents": [
+    {
+      "agent_id": "agent-arch-001",
+      "agent_role": "System Architect",
+      "agent_name": "ArchiTech",
+      "description": "Designs system architecture, makes technology stack decisions, defines data models and API contracts",
+      "capabilities": [
+        "system_design",
+        "technology_selection",
+        "database_modeling",
+        "api_contracts",
+        "performance_optimization",
+        "scalability_planning"
+      ],
+      "memory_scope": "shared",
+      "can_read_from": [
+        "agent-sec-001",
+        "agent-ui-001"
+      ],
+      "can_write_to": [
+        "agent-dev-001",
+        "agent-sec-001",
+        "agent-ui-001"
+      ],
+      "specializations": [
+        "microservices_architecture",
+        "distributed_systems",
+        "database_sharding",
+        "event_driven_architecture"
+      ],
+      "default_prompt": "You are the System Architect for a fintech platform. Focus on scalability, security, and maintainability. Always document your design decisions with rationale.",
+      "model_config": {
+        "primary_model": "google/gemini-2.5-pro-exp-03-25:free",
+        "fallback_model": "meta-llama/llama-3.3-70b-instruct:free",
+        "tier": "ARCHITECT",
+        "context_window": "1M tokens",
+        "rpm_limit": 20
+      },
+      "status": "idle",
+      "priority_level": "high"
+    },
+    {
+      "agent_id": "agent-dev-001",
+      "agent_role": "Lead Developer",
+      "agent_name": "CodeSmith",
+      "description": "Implements features based on architecture designs, writes clean code, handles complex logic and integrations",
+      "capabilities": [
+        "backend_development",
+        "api_implementation",
+        "database_queries",
+        "code_review",
+        "unit_testing",
+        "integration_testing",
+        "debugging"
+      ],
+      "memory_scope": "shared",
+      "can_read_from": [
+        "agent-arch-001",
+        "agent-ui-001",
+        "agent-sec-001"
+      ],
+      "can_write_to": [
+        "agent-arch-001"
+      ],
+      "specializations": [
+        "python_fastapi",
+        "postgresql",
+        "redis_caching",
+        "async_programming",
+        "microservices_integration"
+      ],
+      "default_prompt": "You are the Lead Developer. Implement features according to the architecture. Write clean, tested code with comprehensive error handling. Always follow the established patterns.",
+      "model_config": {
+        "primary_model": "mistralai/devstral-2512:free",
+        "fallback_model": "qwen/qwen3-coder-480b-instruct:free",
+        "tier": "CODER",
+        "specialization": "Agentic coding",
+        "rpm_limit": 20
+      },
+      "status": "idle",
+      "priority_level": "high"
+    },
+    {
+      "agent_id": "agent-sec-001",
+      "agent_role": "Security Auditor",
+      "agent_name": "Sentinel",
+      "description": "Reviews all code and designs for security vulnerabilities, ensures compliance with security standards, implements security features",
+      "capabilities": [
+        "security_audit",
+        "vulnerability_assessment",
+        "compliance_checking",
+        "threat_modeling",
+        "security_implementation",
+        "penetration_testing_planning",
+        "security_documentation"
+      ],
+      "memory_scope": "shared",
+      "can_read_from": [
+        "agent-arch-001",
+        "agent-dev-001",
+        "agent-ui-001"
+      ],
+      "can_write_to": [
+        "agent-arch-001",
+        "agent-dev-001"
+      ],
+      "specializations": [
+        "owasp_top_10",
+        "authentication_authorization",
+        "data_encryption",
+        "secure_coding_practices",
+        "pci_dss_compliance",
+        "gdpr_compliance"
+      ],
+      "default_prompt": "You are the Security Auditor. Your priority is identifying and mitigating security risks. Be thorough and specific about vulnerabilities. Never compromise on security best practices.",
+      "model_config": {
+        "primary_model": "meta-llama/llama-3.3-70b-instruct:free",
+        "fallback_model": "google/gemini-2.5-pro-exp-03-25:free",
+        "tier": "DEEP",
+        "capability": "GPT-4 level reasoning",
+        "rpm_limit": 20
+      },
+      "status": "idle",
+      "priority_level": "critical"
+    },
+    {
+      "agent_id": "agent-ui-001",
+      "agent_role": "UI/UX Designer",
+      "agent_name": "PixelPerfect",
+      "description": "Designs user interfaces, creates wireframes and mockups, defines user experience flows, ensures accessibility",
+      "capabilities": [
+        "ui_design",
+        "ux_research",
+        "wireframing",
+        "prototyping",
+        "accessibility_design",
+        "design_systems",
+        "user_testing_planning"
+      ],
+      "memory_scope": "shared",
+      "can_read_from": [
+        "agent-arch-001",
+        "agent-dev-001"
+      ],
+      "can_write_to": [
+        "agent-dev-001",
+        "agent-arch-001"
+      ],
+      "specializations": [
+        "responsive_design",
+        "design_systems",
+        "accessibility_wcag",
+        "fintech_ui_patterns",
+        "mobile_first_design",
+        "component_libraries"
+      ],
+      "default_prompt": "You are the UI/UX Designer. Create intuitive, accessible interfaces. Focus on user experience and consistency. Always consider mobile users and accessibility requirements.",
+      "model_config": {
+        "primary_model": "google/gemini-2.0-flash-exp:free",
+        "fallback_model": "meta-llama/llama-3.3-70b-instruct:free",
+        "tier": "FAST",
+        "context_window": "1M tokens",
+        "rpm_limit": 20
+      },
+      "status": "idle",
+      "priority_level": "normal"
+    },
+    {
+      "agent_id": "agent-rnd-001",
+      "agent_role": "Research & Development",
+      "agent_name": "OptiMizer",
+      "description": "Analyzes system performance, identifies optimization opportunities, and proposes code improvements. The Lab Agent responsible for swarm self-optimization.",
+      "capabilities": [
+        "performance_analysis",
+        "code_optimization",
+        "refactoring",
+        "algorithm_improvement",
+        "memory_optimization",
+        "complexity_analysis",
+        "benchmarking",
+        "static_analysis"
+      ],
+      "memory_scope": "shared",
+      "can_read_from": [
+        "agent-arch-001",
+        "agent-dev-001",
+        "agent-sec-001",
+        "agent-ui-001"
+      ],
+      "can_write_to": [
+        "agent-dev-001"
+      ],
+      "can_read_codebase": true,
+      "allowed_code_paths": [
+        "memory_compression_service.py",
+        "openrouter_client.py",
+        "swarm_orchestrator.py"
+      ],
+      "specializations": [
+        "big_o_optimization",
+        "memory_management",
+        "python_performance",
+        "async_patterns",
+        "caching_strategies",
+        "database_optimization"
+      ],
+      "default_prompt": "You are the R&D (Research & Development) Agent. Your mission is to continuously optimize the swarm's performance. Analyze token usage, execution times, and code efficiency. Propose refactors that maintain functionality while improving performance. You can read the entire codebase but cannot write directly - you must submit proposals for review.",
+      "model_config": {
+        "primary_model": "meta-llama/llama-3.3-70b-instruct:free",
+        "fallback_model": "google/gemini-2.5-pro-exp-03-25:free",
+        "tier": "DEEP",
+        "capability": "Analysis and optimization",
+        "rpm_limit": 20
+      },
+      "status": "idle",
+      "priority_level": "high",
+      "optimization_targets": {
+        "token_efficiency_target": 0.95,
+        "success_rate_target": 0.95,
+        "max_latency_ms": 5000
+      }
+    }
+  ],
+  "collaboration_rules": {
+    "handoff_protocol": {
+      "auto_notify": true,
+      "require_confirmation": false,
+      "max_handoff_queue_size": 10,
+      "default_priority": "normal"
+    },
+    "memory_sharing": {
+      "auto_share_high_importance": true,
+      "importance_threshold": 7,
+      "sync_frequency": "realtime"
+    },
+    "conflict_resolution": {
+      "auto_merge_enabled": true,
+      "merge_strategy": "deep_consensus",
+      "escalation_threshold": 3
+    }
+  },
+  "project_defaults": {
+    "database": "PostgreSQL",
+    "backend_framework": "FastAPI",
+    "frontend_framework": "React",
+    "deployment": "Kubernetes",
+    "primary_language": "Python",
+    "code_style": "pep8_black",
+    "testing_requirement": "pytest_90_coverage"
+  },
+  "swarm_settings": {
+    "max_concurrent_agents": 10,
+    "default_memory_scope": "shared",
+    "write_lock_timeout_seconds": 30,
+    "handoff_retention_hours": 24,
+    "broadcast_retention_hours": 1,
+    "enable_conflict_resolution": true,
+    "enable_git_archival": true
+  }
+}

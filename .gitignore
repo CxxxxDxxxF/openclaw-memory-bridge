@@ -10,11 +10,13 @@ archival_errors.log
 *.log
 data/
 memory_graphs/
+archive/
 
 # Docker / containers (optional in this live repo but ignored here)
 docker-compose.override.yml
 *.tar.gz
 .env*
+!.env.example
 # secrets and local runtime
 .env
 .env.*
